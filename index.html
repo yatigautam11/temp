@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Hearts</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+    }
+
+    .start-screen {
+      cursor: pointer;
+      padding: 22px 36px;
+      background: white;
+      border-radius: 18px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #ff4d88;
+      box-shadow: 0 10px 30px rgba(255, 77, 136, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .start-screen:hover {
+      transform: scale(1.05);
+      box-shadow: 0 14px 40px rgba(255, 77, 136, 0.35);
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff3366;
+      font-size: 18px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-10vh) scale(0.8);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh) scale(1.1);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="start" class="start-screen">please click here cutie 💗</div>
+
+  <script>
+    const TOTAL_HEARTS = 2337;
+    const startBtn = document.getElementById('start');
+
+    startBtn.addEventListener('click', () => {
+      startBtn.remove();
+      let created = 0;
+
+      const interval = setInterval(() => {
+        for (let i = 0; i < 10 && created < TOTAL_HEARTS; i++) {
+          createHeart();
+          created++;
+        }
+        if (created >= TOTAL_HEARTS) clearInterval(interval);
+      }, 40);
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️ sorry';
+
+      const size = Math.random() * 14 + 14;
+      heart.style.fontSize = size + 'px';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+  </script>
+
+</body>
+</html>
